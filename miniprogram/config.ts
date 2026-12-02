@@ -10,14 +10,28 @@
  * 的演示构建变体里，交付默认配置不指向它。
  */
 declare const __API_BASE__: string | undefined;
+declare const __ALLOW_API_BASE_OVERRIDE__: boolean | undefined;
 
 export const API_BASE_STORAGE_KEY = 'API_BASE';
 
-/** 从运行时存储 / 编译期注入 / 同源相对路径三级取值，永不返回公开托管域名。 */
+/**
+ * 本地存储覆盖开关：默认关闭，只有调试/演示构建显式注入
+ * __ALLOW_API_BASE_OVERRIDE__ = true 时才读 wx.getStorageSync('API_BASE')。
+ * 生产包不带该常量，即使设备存储里被写入了值也不会生效。
+ */
+export const API_BASE_OVERRIDE_ENABLED: boolean = (() => {
+  try {
+    return typeof __ALLOW_API_BASE_OVERRIDE__ !== 'undefined' && __ALLOW_API_BASE_OVERRIDE__ === true;
+  } catch (error) {
+    return false;
+  }
+})();
+
+/** 从调试存储 / 编译期注入 / 同源相对路径三级取值，永不返回公开托管域名。 */
 export function resolveApiBase(): string {
   let stored = '';
   try {
-    if (typeof wx !== 'undefined' && typeof wx.getStorageSync === 'function') {
+    if (API_BASE_OVERRIDE_ENABLED && typeof wx !== 'undefined' && typeof wx.getStorageSync === 'function') {
       const value = wx.getStorageSync(API_BASE_STORAGE_KEY);
       if (typeof value === 'string') stored = value.trim();
     }
