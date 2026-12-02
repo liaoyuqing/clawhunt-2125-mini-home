@@ -1,10 +1,11 @@
+import { consumeSearchFocus } from '../../core/search-focus';
 import { filterOpportunities } from '../../core/opportunity';
 import type { OpportunityItem } from '../../core/opportunity';
 import { mockOpportunities } from '../../core/mock-opportunities';
 
 interface OpportunityData {
   keyword: string;
-  focus: boolean;
+  searchFocus: boolean;
   list: OpportunityItem[];
   total: number;
   empty: boolean;
@@ -13,19 +14,16 @@ interface OpportunityData {
 Page<OpportunityData, { onKeyword: (e: WechatMiniprogram.Input) => void; onClear: () => void }>({
   data: {
     keyword: '',
-    focus: false,
+    searchFocus: false,
     list: mockOpportunities,
     total: mockOpportunities.length,
     empty: false,
   },
 
   onShow() {
-    const app = getApp<IAppOption>();
-    if (app.globalData.pendingSearchFocus) {
-      app.globalData.pendingSearchFocus = false;
-      // 从首页搜索框切过来时自动聚焦资源搜索
-      this.setData({ focus: true });
-      setTimeout(() => this.setData({ focus: false }), 600);
+    if (consumeSearchFocus()) {
+      // 从首页搜索框切过来时，下一帧自动聚焦资源搜索
+      setTimeout(() => this.setData({ searchFocus: true }), 0);
     }
   },
 
@@ -36,6 +34,6 @@ Page<OpportunityData, { onKeyword: (e: WechatMiniprogram.Input) => void; onClear
   },
 
   onClear() {
-    this.setData({ keyword: '', list: mockOpportunities, empty: false, focus: true });
+    this.setData({ keyword: '', list: mockOpportunities, empty: false, searchFocus: true });
   },
 });

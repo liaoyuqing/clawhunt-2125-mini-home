@@ -45,6 +45,7 @@ npm run test        # vitest run
 | AC | 内容 | 证据 |
 |----|------|------|
 | AC1 | 加载中 / 正常 / 接口失败 / 推荐区为空 四态 | ac1-loading.jpg、ac1-normal-15promax.jpg、ac1-error.jpg、ac1-empty.jpg、ac1-empty-scrolled.jpg |
+| AC1b | 顶部搜索框点击切到商机 tab 并聚焦搜索 | ac1-search-entry.jpg + tests/search-entry.test.ts |
 | AC2 | 未认证点击仅认证会员入口出现提示 | ac2-verify-prompt.jpg + tests/auth.test.ts |
 | AC3 | 首屏只发 1 次 /api/mini/home | docs/checks/ac3-network.log（命中数=1）+ docs/checks/ac-states.log + tests/state.test.ts 单飞用例 |
 | AC4 | iPhone SE 与 15 Pro Max 无溢出 | ac1-normal-se.jpg、ac4-cards-se.jpg、ac4-events-se.jpg、ac1-normal-15promax.jpg、ac4-cards-15promax.jpg、ac4-events-15promax.jpg |
@@ -53,10 +54,10 @@ npm run test        # vitest run
 
 - `miniprogram/pages/home/`：首页页面（wxml/wxss/ts/json）
 - `miniprogram/components/home-skeleton/`：加载中 skeleton
-- `miniprogram/core/`：状态机、归一化、认证判定、导航、格式化、mock fixture（mock-home.ts / mock-opportunities.ts，仅由 USE_MOCK 分支使用）
+- `miniprogram/core/`：状态机、归一化、认证判定、导航、格式化、跨页搜索聚焦标记、mock fixture（mock-home.ts / mock-opportunities.ts，仅由 USE_MOCK 分支使用）
 - `miniprogram/services/`：请求与会话（接口对接点）
 - `miniprogram/config.ts`：API_BASE 解析、endpoints、USE_MOCK
 - `api/mini/`：演示用静态接口数据文件（本单取证，可删）
 - `tools/demo-config.ts`：演示构建变体，取证时注入 `__API_BASE__`
-- `tests/`：vitest 单测（9 suites / 51 tests）
+- `tests/`：vitest 单测（13 suites / 65 tests）
 - `docs/evidence/`：验收截图；`docs/checks/`：测试与网络证据日志

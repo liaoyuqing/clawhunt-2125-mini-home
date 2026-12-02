@@ -8,6 +8,7 @@ import {
   seatFillPercent,
 } from '../../core/format';
 import { resolveNavigate } from '../../core/navigation';
+import { markSearchFocus } from '../../core/search-focus';
 import { buildHomeUrl, resolveScenario } from '../../core/scenario';
 import type { Scenario } from '../../core/scenario';
 import { createInitialState, loadFailed, loadSucceeded, startLoading } from '../../core/state';
@@ -67,7 +68,7 @@ interface HomePageCustom {
   onLoad: (query: Record<string, string | undefined>) => void;
   onShow: () => void;
   onPullDownRefresh: () => void;
-  onSearchTap: () => void;
+  onTapSearch: () => void;
   onBannerChange: (event: WechatMiniprogram.CustomEvent) => void;
   onTapResource: (event: WechatMiniprogram.CustomEvent) => Promise<void>;
   onVerifyPromptConfirm: () => void;
@@ -230,8 +231,9 @@ Page<HomePageData, HomePageCustom>({
     });
   },
 
-  onSearchTap() {
-    app.globalData.pendingSearchFocus = true;
+  /** 顶部搜索框只读展示：点击写入聚焦标记后切到商机 tab，不接管输入。 */
+  onTapSearch() {
+    markSearchFocus();
     wx.switchTab({ url: '/pages/opportunity/index' });
   },
 

@@ -5,9 +5,10 @@
     <view class="op-search">
       <t-icon name="search" size="32rpx" color="#8a94a6" />
       <input
+        id="search"
         class="op-search__input"
         value="{{keyword}}"
-        focus="{{focus}}"
+        focus="{{searchFocus}}"
         placeholder="搜索资源 / 行业 / 区域"
         placeholder-class="op-search__ph"
         confirm-type="search"

@@ -1,19 +1,74 @@
-# npx vitest run
-# 运行时间: 2026-12-03 05:39
+﻿# npx vitest run
+# 运行时间: 2026-12-03 06:36
+node.exe : (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to bec
+ome the default in a future major version of Vite:
+At line:1 char:1
++ & "E:\node-v26/node.exe" "E:\node-v26/node_modules/npm/bin/npx-cli.js ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((!) Your Vite c...ersion of Vite::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in
+ the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 E:/AI接单/Clawhunt-4/delivery/work/2125/repo
+
+ ✓ tests/format.test.ts (6 tests) 11ms
+ ✓ tests/mock-fixtures.test.ts (3 tests) 15ms
+ ✓ tests/layout-math.test.ts (4 tests) 9ms
+ ✓ tests/auth.test.ts (4 tests) 11ms
+ ✓ tests/scenario.test.ts (5 tests) 10ms
+ ✓ tests/state.test.ts (7 tests) 16ms
+ ✓ tests/home.test.ts (12 tests) 18ms
+stdout | tests/loading-state.test.ts > AC1 mock 分支确定性延迟（骨架态真实可见） > mock 模式下 onLoad 同一 tick 即为 loading，setData 首项即 {phase:"loading"}
+[home] GET /api/mini/home requestCount=1
+
+stdout | tests/unverified-entry.test.ts > AC2 模拟未认证会话的入口点击校验 > 未认证（session 为 null）点仅认证入口：不跳详情，只弹认证提示
+[home] GET /api/mini/home requestCount=1
+
+stdout | tests/loading-state.test.ts > AC1 mock 分支确定性延迟（骨架态真实可见） > mock 延迟 600ms 期间保持 loading，延迟结束后进入 ready，且不发网络请求
+[home] GET /api/mini/home requestCount=1
+
+stdout | tests/page-session.test.ts > 首页首次进入的状态转移（真实页面代码） > onLoad 第一帧即为 loading，且立刻发出 1 次请求
+[home] GET /api/mini/home requestCount=1
+
+stdout | tests/unverified-entry.test.ts > AC2 模拟未认证会话的入口点击校验 > 未认证（session 为 null）点仅认证入口：不跳详情，只弹认证提示
+[home] verify-prompt shown for verified-only entry
+
+stdout | tests/page-session.test.ts > 首页首次进入的状态转移（真实页面代码） > 请求失败进入 error 并保留错误文案
+[home] GET /api/mini/home requestCount=1
+
+stdout | tests/page-session.test.ts > 首页首次进入的状态转移（真实页面代码） > 请求成功进入 ready，并按 hasResources/hasEvents 决定推荐区
+[home] GET /api/mini/home requestCount=1
+
+stdout | tests/unverified-entry.test.ts > AC2 模拟未认证会话的入口点击校验 > 已认证（session.verified=true）点同一入口：直接跳转，不弹窗
+[home] GET /api/mini/home requestCount=1
+
+stdout | tests/page-session.test.ts > 首页首次进入的状态转移（真实页面代码） > 推荐区为空时 hasResources/hasEvents 为 false（整块隐藏）
+[home] GET /api/mini/home requestCount=1
+
+stdout | tests/unverified-entry.test.ts > AC2 模拟未认证会话的入口点击校验 > 普通入口（visible_to=all）不校验会话，直接切换 tab
+[home] GET /api/mini/home requestCount=1
+
+stdout | tests/page-session.test.ts > 首页首次进入的状态转移（真实页面代码） > 重复 onShow 不产生第二次请求（单飞）
+[home] GET /api/mini/home requestCount=1
+
+ ✓ tests/search-entry.test.ts (5 tests) 106ms
+stdout | tests/page-session.test.ts > 首页首次进入的状态转移（真实页面代码） > 请求未结束时再次触发加载不会二次请求（单飞）
+[home] GET /api/mini/home requestCount=1
+
+ ✓ tests/opportunity.test.ts (4 tests) 15ms
+ ✓ tests/unverified-entry.test.ts (3 tests) 99ms
+ ✓ tests/page-session.test.ts (7 tests) 82ms
+ ✓ tests/navigation.test.ts (3 tests) 18ms
+ ✓ tests/loading-state.test.ts (2 tests) 773ms
+   ✓ AC1 mock 分支确定性延迟（骨架态真实可见） (2)
+     ✓ mock 延迟 600ms 期间保持 loading，延迟结束后进入 ready，且不发网络请求 710ms
+
+ Test Files  13 passed (13)
+      Tests  65 passed (65)
+   Start at  06:36:17
+   Duration  3.05s (tests 50%, import 24%, transform 15%, worker 10%)
+
 # 退出码: 0
-
- ✓ tests/auth.test.ts (4 tests) 5ms
- ✓ tests/mock-fixtures.test.ts (3 tests) 8ms
- ✓ tests/opportunity.test.ts (4 tests) 9ms
- ✓ tests/format.test.ts (6 tests) 7ms
- ✓ tests/home.test.ts (12 tests) 8ms
- ✓ tests/scenario.test.ts (5 tests) 7ms
- ✓ tests/state.test.ts (7 tests) 5ms
- ✓ tests/page-session.test.ts (7 tests) 39ms
- ✓ tests/navigation.test.ts (3 tests) 4ms
- ✓ tests/layout-math.test.ts (4 tests) 4ms
- ✓ tests/unverified-entry.test.ts (3 tests) 67ms
-
- Test Files  11 passed (11)
-      Tests  58 passed (58)
-   Duration  1.49s

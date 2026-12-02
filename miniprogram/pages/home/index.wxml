@@ -7,9 +7,9 @@
       </view>
       <view class="hero__badge">{{verified ? '已认证会员' : '未认证会员'}}</view>
     </view>
-    <view class="searchbar" hover-class="searchbar--active" bindtap="onSearchTap" aria-role="button" aria-label="搜索资源、活动、会员企业">
+    <view class="searchbar" hover-class="searchbar--active" bind:tap="onTapSearch" aria-role="button" aria-label="搜索资源、企业">
       <t-icon name="search" size="34rpx" color="#8a94a6" />
-      <text class="searchbar__placeholder">搜索资源、活动、会员企业</text>
+      <text class="searchbar__placeholder">搜索资源、企业</text>
       <view class="searchbar__action">搜索</view>
     </view>
   </view>
