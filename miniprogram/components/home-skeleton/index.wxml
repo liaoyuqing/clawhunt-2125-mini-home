@@ -1,0 +1,21 @@
+<view class="sk-home">
+  <view class="sk-banner shimmer"></view>
+  <view class="sk-grid">
+    <view class="sk-grid__item" wx:for="{{[1, 2, 3, 4, 5, 6, 7, 8]}}" wx:key="*this">
+      <view class="sk-avatar shimmer"></view>
+      <view class="sk-text shimmer"></view>
+    </view>
+  </view>
+  <view class="sk-stats">
+    <t-skeleton theme="paragraph" animation="gradient" />
+  </view>
+  <view class="sk-card" wx:for="{{[1, 2]}}" wx:key="*this">
+    <view class="sk-card__cover shimmer"></view>
+    <view class="sk-card__body">
+      <t-skeleton theme="text" animation="gradient" />
+      <view class="sk-gap"></view>
+      <t-skeleton theme="text" animation="gradient" />
+    </view>
+  </view>
+  <view class="sk-tip">正在加载首页数据…</view>
+</view>

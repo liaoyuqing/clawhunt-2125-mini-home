@@ -1,0 +1,38 @@
+<view class="page opportunity">
+  <view class="op-hero">
+    <view class="op-title">商机广场</view>
+    <view class="op-sub">共 {{total}} 条在架商机 · 数据来自会员企业需求</view>
+    <view class="op-search">
+      <t-icon name="search" size="32rpx" color="#8a94a6" />
+      <input
+        class="op-search__input"
+        value="{{keyword}}"
+        focus="{{focus}}"
+        placeholder="搜索资源 / 行业 / 区域"
+        placeholder-class="op-search__ph"
+        confirm-type="search"
+        bindinput="onKeyword"
+      />
+      <view class="op-search__clear" wx:if="{{keyword}}" bindtap="onClear">清空</view>
+    </view>
+  </view>
+
+  <view class="op-list" wx:if="{{!empty}}">
+    <view class="op-card" wx:for="{{list}}" wx:key="id">
+      <view class="op-card__title">{{item.title}}</view>
+      <view class="op-card__meta">
+        <t-tag size="small" variant="light" theme="primary">{{item.industry}}</t-tag>
+        <text class="op-card__region">{{item.region}}</text>
+        <text class="op-card__budget">{{item.budget}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="op-empty" wx:else>
+    <t-empty description="没有匹配的商机，换个关键词试试">
+      <view slot="action">
+        <view class="op-empty__reset" bindtap="onClear">清空筛选</view>
+      </view>
+    </t-empty>
+  </view>
+</view>

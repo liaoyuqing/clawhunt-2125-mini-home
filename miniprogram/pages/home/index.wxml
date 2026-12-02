@@ -1,0 +1,117 @@
+<view class="page home">
+  <view class="hero">
+    <view class="hero__top">
+      <view class="hero__brand">
+        <view class="hero__logo">会</view>
+        <view class="hero__name">会员空间平台</view>
+      </view>
+      <view class="hero__badge">{{verified ? '已认证会员' : '未认证会员'}}</view>
+    </view>
+    <view class="searchbar" hover-class="searchbar--active" bindtap="onSearchTap" aria-role="button" aria-label="搜索资源、活动、会员企业">
+      <t-icon name="search" size="34rpx" color="#8a94a6" />
+      <text class="searchbar__placeholder">搜索资源、活动、会员企业</text>
+      <view class="searchbar__action">搜索</view>
+    </view>
+  </view>
+
+  <view class="state" wx:if="{{phase === 'idle' || phase === 'loading'}}">
+    <home-skeleton />
+  </view>
+
+  <view class="state" wx:elif="{{phase === 'error'}}">
+    <t-empty icon="{{ { name: 'search-error', size: '96rpx', color: '#b8c1cf' } }}" description="网络开小差了，请检查网络后重试">
+      <view slot="action" class="state__action">
+        <t-button theme="primary" size="medium" bind:tap="onRetry">重新加载</t-button>
+      </view>
+    </t-empty>
+    <view class="state__detail">{{errorText}}</view>
+  </view>
+
+  <block wx:else>
+    <view class="card card--banner" wx:if="{{hasBanners}}">
+      <t-swiper
+        list="{{banners}}"
+        autoplay="{{true}}"
+        loop="{{true}}"
+        interval="{{bannerInterval}}"
+        duration="{{320}}"
+        height="320rpx"
+        navigation="{{ { type: 'dots', showControls: false } }}"
+        bind:click="onBannerTap"
+      />
+      <view class="banner__dots-hint">每 4 秒自动轮播</view>
+    </view>
+
+    <view class="card card--grid" wx:if="{{hasEntries}}">
+      <t-grid column="{{4}}" border="{{false}}" align="center">
+        <t-grid-item
+          wx:for="{{entries}}"
+          wx:key="id"
+          data-item="{{item}}"
+          icon="{{item.iconProps}}"
+          text="{{item.title}}"
+          description="{{item.description}}"
+          bind:click="onEntryTap"
+        />
+      </t-grid>
+    </view>
+
+    <view class="stats">
+      <view class="stats__item">
+        <view class="stats__num">{{statsText.resources}}</view>
+        <view class="stats__label">在架资源</view>
+      </view>
+      <view class="stats__line"></view>
+      <view class="stats__item">
+        <view class="stats__num">{{statsText.members}}</view>
+        <view class="stats__label">会员企业</view>
+      </view>
+      <view class="stats__tip">数据每小时更新</view>
+    </view>
+
+    <view class="section" wx:if="{{hasResources}}">
+      <view class="section__head">
+        <view class="section__title">推荐资源</view>
+        <view class="section__more" bindtap="onViewAllResources" aria-role="button">查看全部 <t-icon name="chevron-right" size="26rpx" color="#8a94a6" /></view>
+      </view>
+      <view class="resource-grid">
+        <view class="resource" wx:for="{{resources}}" wx:key="id" hover-class="resource--hover">
+          <image class="resource__cover" src="{{item.cover}}" mode="aspectFill" lazy-load="{{true}}" />
+          <view class="resource__body">
+            <view class="resource__title">{{item.title}}</view>
+            <view class="resource__meta">
+              <t-tag size="small" variant="light" theme="primary">{{item.category}}</t-tag>
+              <text class="resource__org">{{item.org_name}}</text>
+            </view>
+            <view class="resource__date">{{item.dateText}} 发布</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section" wx:if="{{hasEvents}}">
+      <view class="section__head">
+        <view class="section__title">推荐活动</view>
+        <view class="section__more">共 {{events.length}} 场</view>
+      </view>
+      <view class="event" wx:for="{{events}}" wx:key="id" data-id="{{item.id}}" bindtap="onEventTap" hover-class="event--hover" aria-role="button">
+        <image class="event__cover" src="{{item.cover}}" mode="aspectFill" lazy-load="{{true}}" />
+        <view class="event__body">
+          <view class="event__title">{{item.title}}</view>
+          <view class="event__time">
+            <t-icon name="calendar" size="28rpx" color="#5b6675" />
+            <text class="event__time-text">{{item.startText}}</text>
+          </view>
+          <view class="event__seat">
+            <view class="event__progress">
+              <view class="event__progress-inner" style="width: {{item.fillPercent}}%"></view>
+            </view>
+            <text class="event__seat-text">{{item.seatsText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="footnote">演示数据 · 仅用于功能验收，不包含真实企业信息</view>
+  </block>
+</view>

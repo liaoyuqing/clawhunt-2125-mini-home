@@ -1,0 +1,22 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 E:/AI接单/Clawhunt-4/delivery/work/2125/repo
+
+ ✓ tests/auth.test.ts (4 tests) 6ms
+ ✓ tests/format.test.ts (6 tests) 8ms
+ ✓ tests/mock-fixtures.test.ts (3 tests) 10ms
+ ✓ tests/scenario.test.ts (5 tests) 6ms
+ ✓ tests/state.test.ts (7 tests) 9ms
+ ✓ tests/home.test.ts (12 tests) 11ms
+ ✓ tests/opportunity.test.ts (4 tests) 10ms
+ ✓ tests/navigation.test.ts (3 tests) 6ms
+
+ Test Files  8 passed (8)
+      Tests  44 passed (44)
+   Start at  00:21:45
+   Duration  1.35s (import 43%, transform 27%, tests 15%, worker 14%, environment 1%)
+
+EXIT_TEST=0
+EXIT_TSC=0

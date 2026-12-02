@@ -1,0 +1,19 @@
+{
+  "name": "clawhunt-2125-mini-home",
+  "version": "1.0.0",
+  "private": true,
+  "description": "会员空间平台微信小程序 · 首页（轮播 / 入口格 / 推荐资源与活动）",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "tdesign-miniprogram": "1.18.0"
+  },
+  "devDependencies": {
+    "miniprogram-api-typings": "5.3.1",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,27 @@
+page {
+  --brand: #0f5bd8;
+  --brand-deep: #0b3f9c;
+  --ink: #1c2430;
+  --ink-2: #5b6675;
+  --ink-3: #8a94a6;
+  --line: #e9edf3;
+  --bg: #f2f4f8;
+  --card: #ffffff;
+  --warn: #b45309;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+view,
+text,
+image {
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 32rpx;
+}

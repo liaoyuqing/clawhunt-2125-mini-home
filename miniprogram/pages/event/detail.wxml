@@ -1,0 +1,11 @@
+<view class="page event-detail">
+  <view class="event-detail__card">
+    <t-icon name="calendar-event" size="96rpx" color="#0f5bd8" />
+    <view class="event-detail__title">活动详情</view>
+    <view class="event-detail__id">活动编号：{{id || '未提供'}}</view>
+    <view class="event-detail__note">
+      本页由「会员活动」工单实现，本单只负责首页推荐活动卡片跳转，
+      跳转地址固定为 pages/event/detail?id={活动编号}。
+    </view>
+  </view>
+</view>

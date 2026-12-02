@@ -1,0 +1,32 @@
+.event-detail {
+  padding: 60rpx 32rpx;
+}
+
+.event-detail__card {
+  padding: 56rpx 36rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  text-align: center;
+  box-shadow: 0 6rpx 20rpx rgba(15, 44, 92, 0.06);
+}
+
+.event-detail__title {
+  margin-top: 18rpx;
+  color: #1c2430;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.event-detail__id {
+  margin-top: 10rpx;
+  color: #5b6675;
+  font-size: 24rpx;
+}
+
+.event-detail__note {
+  margin-top: 26rpx;
+  color: #8a94a6;
+  font-size: 24rpx;
+  line-height: 1.7;
+  text-align: left;
+}
