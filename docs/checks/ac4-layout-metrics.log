@@ -1,0 +1,8 @@
+# AC4 两机型布局实测（微信开发者工具运行时 createSelectorQuery 边界矩形）
+# 采集方式: automation_evaluate 读取 .resource / .event 的 boundingClientRect.right，与 wx.getSystemInfoSync().windowWidth 比较
+# 字段: 机型 | windowWidth | resource_right | event_right | maxRight | overflow
+
+iPhone 6/7/8 (等价 iPhone SE 375x667) | 375 | [183,363,183,363,183,363] | [363,363,363] | 363 | false
+iPhone 15 Pro Max (430x932) | 430 | [210,417,210,417,210,417] | [417,417,417] | 417 | false
+
+# 判据: maxRight <= windowWidth 即无横向溢出；两机型均为 false（无溢出），资源卡 2 列、活动卡 3 张单列。
