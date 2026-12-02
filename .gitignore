@@ -3,4 +3,5 @@ miniprogram/miniprogram_npm/
 .idea/
 .DS_Store
 *.log
+!docs/checks/*.log
 coverage/
