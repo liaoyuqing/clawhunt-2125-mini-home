@@ -9,6 +9,7 @@ export function resolveScenario(value: unknown): Scenario {
   return 'default';
 }
 
+/** 三种状态分别读取仓库内的静态 mock 接口文件。 */
 export function homePath(scenario: Scenario): string {
   if (scenario === 'error') return config.endpoints.homeError;
   if (scenario === 'empty') return config.endpoints.homeEmpty;

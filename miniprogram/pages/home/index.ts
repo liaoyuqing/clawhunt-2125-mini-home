@@ -1,4 +1,4 @@
-import { config } from '../../config';
+import { config, resolveAsset } from '../../config';
 import { VERIFY_PROMPT, checkEntryAccess } from '../../core/auth';
 import {
   formatCount,
@@ -43,7 +43,7 @@ interface HomePageData {
   phase: string;
   errorText: string;
   bannerInterval: number;
-  banners: { id: string; image: string; target_path: string }[];
+  banners: { id: string; image: string; value: string; target_path: string }[];
   entries: EntryView[];
   resources: ResourceView[];
   events: EventView[];
@@ -117,7 +117,13 @@ Page<HomePageData, HomePageCustom>({
   applyState() {
     const state = this._state;
     const sections = state.sections;
-    const banners = sections ? sections.banners.map((b) => ({ id: b.id, image: b.image, target_path: b.target_path })) : [];
+    const banners = sections
+      ? sections.banners.map((b) => {
+          const image = resolveAsset(b.image);
+          // t-swiper 的对象型 list 项目读取 value 作为图片地址。
+          return { id: b.id, image, value: image, target_path: b.target_path };
+        })
+      : [];
     const entries: EntryView[] = sections
       ? sections.entries.map((entry) => ({
           ...entry,
@@ -131,7 +137,7 @@ Page<HomePageData, HomePageCustom>({
           title: item.title,
           category: item.category,
           org_name: item.org_name,
-          cover: item.cover,
+          cover: resolveAsset(item.cover),
           dateText: formatPublishedAt(item.published_at),
         }))
       : [];
@@ -139,7 +145,7 @@ Page<HomePageData, HomePageCustom>({
       ? sections.events.map((item) => ({
           id: item.id,
           title: item.title,
-          cover: item.cover,
+          cover: resolveAsset(item.cover),
           startText: formatEventStartAt(item.start_at),
           seatsText: remainingSeatsText(item.remaining_seats, item.total_seats),
           fillPercent: seatFillPercent(item.remaining_seats, item.total_seats),
@@ -225,7 +231,8 @@ Page<HomePageData, HomePageCustom>({
   },
 
   async onEntryTap(event: WechatMiniprogram.CustomEvent) {
-    const entry = (event && event.detail) as HomeEntry;
+    const id = (event && event.currentTarget && (event.currentTarget.dataset as { id?: string }).id) || '';
+    const entry = this.data.entries.find((item) => item.id === id);
     if (!entry || !entry.id) return;
     // 认证专属入口：点击前调用 ensureVerified 再决定是否放行。
     const verified = entry.visible_to === 'verified' ? await ensureVerified() : false;

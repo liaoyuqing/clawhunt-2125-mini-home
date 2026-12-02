@@ -1,0 +1,47 @@
+﻿# AC3 首屏请求次数证据 (devtools 运行时缓冲区)
+# 采集时间: 2026-12-03 03:42:35
+# 页面: pages/home/index (scenario=default)
+# 结论: 打开首页 + 向下滚动 900px 后, /api/mini/home 记录条数 = 1
+
+=== get_simulator_network 原始返回 ===
+wechatide : [wechatide] skill-call: client=dsh-4 tool=get_simulator_network
+At line:1 char:179
++ ... or'; $net = wechatide -c dsh-4 get_simulator_network --project 'E:\AI ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([wechatide] ski...mulator_network:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{
+  "ok": true,
+  "tool": "get_simulator_network",
+  "clientName": "dsh-4",
+  "result": {
+    "type": "HTTP_RESPONSE",
+    "detail": {
+      "method": "GET",
+      "url": "https://liaoyuqing.github.io/clawhunt-2125-mini-home/api/mini/home",
+      "status": 200,
+      "statusText": "",
+      "headers": "accept-ranges: bytes\r\naccess-control-allow-origin: *\r\nage: 0\r\ncache-control: max-age=600\r\ncontent-encoding: gzip\r\ncontent-length: 1160\r\ncontent-type: application/octet-stream\r\ndate: Wed, 02 Dec 2026 19:36:55 GMT\r\netag: W/\"6b105bb8-102a\"\r\nexpires: Wed, 02 Dec 2026 18:30:06 GMT\r\nfor-weapp-devtools: {\"accept-ranges\":[\"bytes\"],\"access-control-allow-origin\":[\"*\"],\"age\":[\"0\"],\"cache-control\":[\"max-age=600\"],\"content-encoding\":[\"gzip\"],\"content-length\":[\"1160\"],\"content-type\":[\"application/octet-stream\"],\"date\":[\"Wed, 02 Dec 2026 19:36:55 GMT\"],\"etag\":[\"W/\\\"6b105bb8-102a\\\"\"],\"expires\":[\"Wed, 02 Dec 2026 18:30:06 GMT\"],\"last-modified\":[\"Wed, 02 Dec 2026 17:56:08 GMT\"],\"server\":[\"GitHub.com\"],\"vary\":[\"Accept-Encoding\"],\"via\":[\"1.1 varnish\"],\"x-cache\":[\"HIT\"],\"x-cache-hits\":[\"0\"],\"x-fastly-request-id\":[\"e18130950c57e8c72db84334bb179b0e48ece917\"],\"x-github-edge-region\":[\"southeastasia\"],\"x-github-request-id\":[\"3368:F800F:49279:4D743:6B106156\"],\"x-proxy-cache\":[\"MISS\"],\"x-served-by\":[\"cache-sin-wsss1830069-SIN\"],\"x-timer\":[\"S1796240215.116054,VS0,VE269\"],\"appservice-request-id\":\"13475\"}\r\nlast-modified: Wed, 02 Dec 2026 17:56:08 GMT\r\nserver: GitHub.com\r\nvary: Accept-Encoding\r\nvia: 1.1 varnish\r\nx-cache: HIT\r\nx-cache-hits: 0\r\nx-fastly-request-id: e18130950c57e8c72db84334bb179b0e48ece917\r\nx-github-edge-region: southeastasia\r\nx-github-request-id: 3368:F800F:49279:4D743:6B106156\r\nx-proxy-cache: MISS\r\nx-served-by: cache-sin-wsss1830069-SIN\r\nx-timer: S1796240215.116054,VS0,VE269\r\n",
+      "response": "{\n  \"banners\": [\n    {\n      \"id\": \"bn-01\",\n      \"title\": \"产业资源对接季\",\n      \"image\": \"/assets/banners/banner-01.jpg\",\n      \"target_path\": \"/pages/opportunity/index\"\n    },\n    {\n      \"id\": \"bn-02\",\n      \"title\": \"会员企业走访计划\",\n      \"image\": \"/assets/banners/banner-02.jpg\",\n      \"target_path\": \"/pages/opportunity/index\"\n    },\n    {\n      \"id\": \"bn-03\",\n      \"title\": \"企业认证通道开放\",\n      \"image\": \"/assets/banners/banner-03.jpg\",\n      \"target_path\": \"/pages/opportunity/index\"\n    }\n  ],\n  \"entries\": [\n    {\n      \"id\": \"en-01\",\n      \"title\": \"资源对接\",\n      \"icon\": \"link-1\",\n      \"visible_to\": \"all\",\n      \"path\": \"/pages/opportunity/index\"\n    },\n    {\n      \"id\": \"en-02\",\n      \"title\": \"政策申报\",\n      \"icon\": \"file\",\n      \"visible_to\": \"all\",\n      \"path\": \"/pages/policy/index\"\n    },\n    {\n      \"id\": \"en-03\",\n      \"title\": \"投融资\",\n      \"icon\": \"money\",\n      \"visible_to\": \"verified\",\n      \"path\": \"/pages/finance/index\"\n    },\n    {\n      \"id\": \"en-04\",\n      \"title\": \"人才服务\",\n      \"icon\": \"user-business\",\n      \"visible_to\": \"all\",\n      \"path\": \"/pages/talent/index\"\n    },\n    {\n      \"id\": \"en-05\",\n      \"title\": \"供应链\",\n      \"icon\": \"layers\",\n      \"visible_to\": \"all\",\n      \"path\": \"/pages/supply/index\"\n    },\n    {\n      \"id\": \"en-06\",\n      \"title\": \"品牌推广\",\n      \"icon\": \"chart\",\n      \"visible_to\": \"all\",\n      \"path\": \"/pages/brand/index\"\n    },\n    {\n      \"id\": \"en-07\",\n      \"title\": \"活动报名\",\n      \"icon\": \"calendar\",\n      \"visible_to\": \"all\",\n      \"path\": \"/pages/event/detail?id=ev-01\"\n    },\n    {\n      \"id\": \"en-08\",\n      \"title\": \"会员权益\",\n      \"icon\": \"gift\",\n      \"visible_to\": \"verified\",\n      \"path\": \"/pages/member/benefits\"\n    }\n  ],\n  \"resources\": [\n    {\n      \"id\": \"rs-01\",\n      \"title\": \"临港园区 2000㎡ 精装办公空间\",\n      \"category\": \"园区空间\",\n      \"org_name\": \"云栖园区运营\",\n      \"cover\": \"/assets/resources/res-01.jpg\",\n      \"published_at\": \"2026-11-28T10:00:00+08:00\"\n    },\n    {\n      \"id\": \"rs-02\",\n      \"title\": \"智能制造产业基金 A 轮跟投\",\n      \"category\": \"产业资本\",\n      \"org_name\": \"诚汇投资\",\n      \"cover\": \"/assets/resources/res-02.jpg\",\n      \"published_at\": \"2026-11-27T09:20:00+08:00\"\n    },\n    {\n      \"id\": \"rs-03\",\n      \"title\": \"专精特新申报辅导与材料预审\",\n      \"category\": \"政策服务\",\n      \"org_name\": \"方舟企业服务\",\n      \"cover\": \"/assets/resources/res-03.jpg\",\n      \"published_at\": \"2026-11-26T16:40:00+08:00\"\n    },\n    {\n      \"id\": \"rs-04\",\n      \"title\": \"数字化人才专场招聘（30 人）\",\n      \"category\": \"人才服务\",\n      \"org_name\": \"合众人力\",\n      \"cover\": \"/assets/resources/res-04.jpg\",\n      \"published_at\": \"2026-11-25T11:10:00+08:00\"\n    },\n    {\n      \"id\": \"rs-05\",\n      \"title\": \"长三角冷链仓配一体化资源\",\n      \"category\": \"供应链\",\n      \"org_name\": \"云链供应链\",\n      \"cover\": \"/assets/resources/res-05.jpg\",\n      \"published_at\": \"2026-11-24T14:30:00+08:00\"\n    },\n    {\n      \"id\": \"rs-06\",\n      \"title\": \"会员品牌联名活动策划与投放\",\n      \"category\": \"品牌营销\",\n      \"org_name\": \"星野文化\",\n      \"cover\": \"/assets/resources/res-06.jpg\",\n      \"published_at\": \"2026-11-23T08:50:00+08:00\"\n    }\n  ],\n  \"events\": [\n    {\n      \"id\": \"ev-01\",\n      \"title\": \"会员日 · 资源对接沙龙\",\n      \"cover\": \"/assets/events/event-01.jpg\",\n      \"start_at\": \"2026-12-18T14:00:00+08:00\",\n      \"remaining_seats\": 18,\n      \"total_seats\": 60\n    },\n    {\n      \"id\": \"ev-02\",\n      \"title\": \"产业链上下游闭门会\",\n      \"cover\": \"/assets/events/event-02.jpg\",\n      \"start_at\": \"2026-12-22T09:30:00+08:00\",\n      \"remaining_seats\": 6,\n      \"total_seats\": 30\n    },\n    {\n      \"id\": \"ev-03\",\n      \"title\": \"企业认证辅导专场\",\n      \"cover\": \"/assets/events/event-03.jpg\",\n      \"start_at\": \"2026-12-26T15:00:00+08:00\",\n      \"remaining_seats\": 31,\n      \"total_seats\": 40\n    }\n  ],\n  \"stats\": {\n    \"resource_count\": 128,\n    \"member_company_count\": 96\n  }\n}\n",
+      "duration": "24ms"
+    }
+  }
+}
+
+
+=== get_simulator_console (requestCount) ===
+wechatide : [wechatide] skill-call: client=dsh-4 tool=get_simulator_console
+At line:1 char:322
++ ... ing; $con = wechatide -c dsh-4 get_simulator_console --project 'E:\AI ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([wechatide] ski...mulator_console:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{
+  "ok": true,
+  "tool": "get_simulator_console",
+  "clientName": "dsh-4",
+  "result": "[\"[info]\",\"[home] GET https://liaoyuqing.github.io/clawhunt-2125-mini-home/api/mini/home requestCount=1\"]\n[\"[info]\",\"[home] GET https://liaoyuqing.github.io/clawhunt-2125-mini-home/api/mini/home requestCount=1\"]"
+}
+

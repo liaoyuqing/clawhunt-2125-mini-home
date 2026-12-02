@@ -47,11 +47,11 @@
         <t-grid-item
           wx:for="{{entries}}"
           wx:key="id"
-          data-item="{{item}}"
+          data-id="{{item.id}}"
           icon="{{item.iconProps}}"
           text="{{item.title}}"
           description="{{item.description}}"
-          bind:click="onEntryTap"
+          bind:tap="onEntryTap"
         />
       </t-grid>
     </view>
