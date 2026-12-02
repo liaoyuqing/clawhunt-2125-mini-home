@@ -55,11 +55,13 @@ interface HomePageData {
   hasResources: boolean;
   hasEvents: boolean;
   verified: boolean;
+  metrics?: { count: number; maxRight: number; windowWidth: number; overflow: boolean };
 }
 
 interface HomePageCustom {
   _state?: HomeState;
   _inflight?: boolean;
+  _measure?: boolean;
   scenario?: Scenario;
   applyState: () => void;
   loadData: (refresh: boolean) => void;
@@ -77,6 +79,7 @@ interface HomePageCustom {
   onEventTap: (event: WechatMiniprogram.BaseEvent) => void;
   onViewAllResources: () => void;
   onRetry: () => void;
+  measureLayout: () => void;
   onShareAppMessage: () => { title: string; path: string };
   onShareTimeline: () => { title: string };
 }
@@ -110,6 +113,7 @@ Page<HomePageData, HomePageCustom>({
    */
   onLoad(query: Record<string, string | undefined>) {
     this.scenario = resolveScenario(query && query.scenario);
+    this._measure = Boolean(query && query.measure === '1');
     this._state = createInitialState();
     this._inflight = false;
     this.setData({ phase: 'loading' });
@@ -200,7 +204,36 @@ Page<HomePageData, HomePageCustom>({
         this._inflight = false;
         this.applyState();
         wx.stopPullDownRefresh();
+        if (this._measure) {
+          // AC4 复测入口：带 ?measure=1 打开时，数据落地后读一次真实渲染盒。
+          setTimeout(() => this.measureLayout(), 0);
+        }
       });
+  },
+
+  /**
+   * AC4 复测入口：在目标环境（开发者工具/真机）读取真实渲染盒，
+   * 打印一行 METRICS {count,maxRight,windowWidth,overflow}，供两档机型逐次比对。
+   */
+  measureLayout() {
+    const query = wx.createSelectorQuery();
+    query.selectAll('.resource,.event').boundingClientRect();
+    query.exec((res) => {
+      const rects = (res && res[0]) || [];
+      const info = wx.getSystemInfoSync();
+      const maxRight = rects.reduce(function (max: number, rect: { right?: number } | null) {
+        const right = rect && typeof rect.right === 'number' ? rect.right : 0;
+        return Math.max(max, right);
+      }, 0);
+      const metrics = {
+        count: rects.length,
+        maxRight: Math.round(maxRight),
+        windowWidth: info.windowWidth,
+        overflow: maxRight > info.windowWidth,
+      };
+      console.info('METRICS ' + JSON.stringify(metrics));
+      this.setData({ metrics });
+    });
   },
 
   go(path: string) {
