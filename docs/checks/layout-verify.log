@@ -1,0 +1,8 @@
+# node tools/verify-layout-metrics.mjs
+# 运行时间: 2026-12-03 05:39
+# 读取 docs/checks/ac4-layout-metrics.log，按 index.wxss 真实数值（margin 24rpx / gap 20rpx / 两列 calc((100%-20rpx)/2)）反算期望 maxRight，逐行比对，误差 >1px 或 overflow 非 false 即失败。
+
+OK   window=375 expectedMaxRight=363 loggedMaxRight=363 delta=0 overflow=false
+OK   window=430 expectedMaxRight=417 loggedMaxRight=417 delta=0 overflow=false
+RESULT: PASS
+# 退出码: 0

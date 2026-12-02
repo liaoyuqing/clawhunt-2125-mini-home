@@ -48,6 +48,7 @@ interface HomePageData {
   resources: ResourceView[];
   events: EventView[];
   statsText: { resources: string; members: string };
+  current: number;
   hasBanners: boolean;
   hasEntries: boolean;
   hasResources: boolean;
@@ -67,6 +68,9 @@ interface HomePageCustom {
   onShow: () => void;
   onPullDownRefresh: () => void;
   onSearchTap: () => void;
+  onBannerChange: (event: WechatMiniprogram.CustomEvent) => void;
+  onTapResource: (event: WechatMiniprogram.CustomEvent) => Promise<void>;
+  onVerifyPromptConfirm: () => void;
   onBannerTap: (event: WechatMiniprogram.CustomEvent) => void;
   onEntryTap: (event: WechatMiniprogram.CustomEvent) => Promise<void>;
   onEventTap: (event: WechatMiniprogram.BaseEvent) => void;
@@ -87,6 +91,7 @@ const initialData: HomePageData = {
   resources: [],
   events: [],
   statsText: { resources: '0', members: '0' },
+  current: 0,
   hasBanners: false,
   hasEntries: false,
   hasResources: false,
@@ -230,17 +235,17 @@ Page<HomePageData, HomePageCustom>({
     wx.switchTab({ url: '/pages/opportunity/index' });
   },
 
-  onBannerTap(event: WechatMiniprogram.CustomEvent) {
-    const index = event && event.detail && typeof event.detail.index === 'number' ? event.detail.index : 0;
-    const banner = this.data.banners[index];
-    if (banner) this.go(banner.target_path);
+  /** 轮播指示点当前序号：t-swiper 内部驱动 autoplay，change 事件只更新 current。 */
+  onBannerChange(event: WechatMiniprogram.CustomEvent) {
+    const index = event && event.detail && typeof event.detail.current === 'number' ? event.detail.current : 0;
+    this.setData({ current: index });
   },
 
-  async onEntryTap(event: WechatMiniprogram.CustomEvent) {
+  /** 认证会员入口点击前的会话校验；未认证时弹提示，不跳转。 */
+  async onTapResource(event: WechatMiniprogram.CustomEvent) {
     const id = (event && event.currentTarget && (event.currentTarget.dataset as { id?: string }).id) || '';
     const entry = this.data.entries.find((item) => item.id === id);
     if (!entry || !entry.id) return;
-    // 认证专属入口：点击前调用 ensureVerified 再决定是否放行。
     const verified = entry.visible_to === 'verified' ? await ensureVerified() : false;
     const access = checkEntryAccess(entry, { verified });
     if (access.needsVerification) {
@@ -248,6 +253,21 @@ Page<HomePageData, HomePageCustom>({
       return;
     }
     this.go(entry.path);
+  },
+
+  /** 认证提示确认后进入会员认证页。 */
+  onVerifyPromptConfirm() {
+    wx.navigateTo({ url: '/pages/member/auth' });
+  },
+
+  onBannerTap(event: WechatMiniprogram.CustomEvent) {
+    const index = event && event.detail && typeof event.detail.index === 'number' ? event.detail.index : 0;
+    const banner = this.data.banners[index];
+    if (banner) this.go(banner.target_path);
+  },
+
+  async onEntryTap(event: WechatMiniprogram.CustomEvent) {
+    return this.onTapResource(event);
   },
 
   onEventTap(event: WechatMiniprogram.BaseEvent) {

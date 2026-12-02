@@ -38,6 +38,7 @@
         height="320rpx"
         navigation="{{ { type: 'dots', showControls: false } }}"
         bind:click="onBannerTap"
+        bind:change="onBannerChange"
       />
       <view class="banner__dots-hint">每 4 秒自动轮播</view>
     </view>
@@ -51,7 +52,7 @@
           icon="{{item.iconProps}}"
           text="{{item.title}}"
           description="{{item.description}}"
-          bind:tap="onEntryTap"
+          bind:tap="onTapResource"
         />
       </t-grid>
     </view>
