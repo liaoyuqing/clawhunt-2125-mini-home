@@ -1,6 +1,6 @@
 import { filterOpportunities } from '../../core/opportunity';
 import type { OpportunityItem } from '../../core/opportunity';
-import { mockOpportunities } from '../../mock/opportunities';
+import { mockOpportunities } from '../../core/mock-opportunities';
 
 interface OpportunityData {
   keyword: string;

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { mockHomeEmptyPayload, mockHomePayload } from '../miniprogram/mock/home';
+import { mockHomeEmptyPayload, mockHomePayload } from '../miniprogram/core/mock-home';
 
 function readMock(file: string) {
   return JSON.parse(readFileSync(resolve(__dirname, '..', 'api', 'mini', file), 'utf8'));

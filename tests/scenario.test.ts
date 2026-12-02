@@ -11,17 +11,18 @@ describe('入口参数与接口地址', () => {
     expect(resolveScenario(undefined)).toBe('default');
   });
 
-  it('首屏请求固定为 GET {origin}/api/mini/home', () => {
-    expect(buildHomeUrl('default', false)).toBe(config.apiOrigin + '/api/mini/home');
+  it('未注入 API_BASE 时退化同源 /api，首屏请求为 GET /api/mini/home', () => {
+    expect(buildHomeUrl('default', false)).toBe('/api/mini/home');
   });
 
   it('下拉刷新追加 refresh=1', () => {
-    expect(buildHomeUrl('default', true)).toBe(config.apiOrigin + '/api/mini/home' + '?refresh=1');
+    expect(buildHomeUrl('default', true)).toBe('/api/mini/home?refresh=1');
   });
 
-  it('验收用的失败态与空态走 mock 接口的其它静态文件', () => {
-    expect(homePath('error')).toBe('/api/mini/home-error');
-    expect(homePath('empty')).toBe('/api/mini/home-empty');
+  it('API_BASE 注入后只替换基址，路径仍是 /mini/home', () => {
+    expect(homePath('error')).toBe('/mini/home-error');
+    expect(homePath('empty')).toBe('/mini/home-empty');
+    expect(homePath('default')).toBe('/mini/home');
   });
 
   it('轮播间隔 4 秒、每行 4 个入口、分享标题固定', () => {

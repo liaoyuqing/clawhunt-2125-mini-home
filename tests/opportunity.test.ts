@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { filterOpportunities } from '../miniprogram/core/opportunity';
-import { mockOpportunities } from '../miniprogram/mock/opportunities';
+import { mockOpportunities } from '../miniprogram/core/mock-opportunities';
 
 describe('商机搜索', () => {
   it('空关键词返回全部 5 条', () => {

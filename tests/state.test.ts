@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createInitialState, loadFailed, loadSucceeded, startLoading } from '../miniprogram/core/state';
-import { mockHomePayload } from '../miniprogram/mock/home';
+import { mockHomePayload } from '../miniprogram/core/mock-home';
 
 describe('首页状态机', () => {
   it('初始为 idle 且请求计数为 0', () => {

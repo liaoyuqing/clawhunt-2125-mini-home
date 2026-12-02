@@ -56,10 +56,11 @@ interface HomePageData {
 }
 
 interface HomePageCustom {
-  _state: HomeState;
-  scenario: Scenario;
+  _state?: HomeState;
+  _inflight?: boolean;
+  scenario?: Scenario;
   applyState: () => void;
-  load: (refresh: boolean) => void;
+  loadData: (refresh: boolean) => void;
   go: (path: string) => void;
   showVerifyPrompt: () => void;
   onLoad: (query: Record<string, string | undefined>) => void;
@@ -78,7 +79,7 @@ interface HomePageCustom {
 const app = getApp<IAppOption>();
 
 const initialData: HomePageData = {
-  phase: 'idle',
+  phase: 'loading',
   errorText: '',
   bannerInterval: config.bannerIntervalMs,
   banners: [],
@@ -95,27 +96,31 @@ const initialData: HomePageData = {
 
 Page<HomePageData, HomePageCustom>({
   data: initialData,
-  _state: createInitialState(),
-  scenario: 'default',
 
+  /**
+   * 首帧即骨架：onLoad 第一行把 phase 置为 loading（初始 data.phase 也是 'loading'），
+   * 然后才发请求，保证不会出现 idle 空屏或“先白屏后骨架”。
+   * 首屏只在这里请求一次；onShow 故意留空，切 tab 回来不重复请求。
+   */
   onLoad(query: Record<string, string | undefined>) {
     this.scenario = resolveScenario(query && query.scenario);
     this._state = createInitialState();
-    this.applyState();
-    // 首屏唯一一次 /api/mini/home 请求；onShow 不再拉取，避免切 tab 回来重复请求。
-    this.load(false);
+    this._inflight = false;
+    this.setData({ phase: 'loading' });
+    this.loadData(false);
   },
 
+  /** 单飞：正在请求时直接返回，onShow/重复 onLoad 都不会二次请求。 */
   onShow() {
-    // 故意留空：返回首页时复用内存中的 sections，不重复请求。
+    if (this._inflight) return;
   },
 
   onPullDownRefresh() {
-    this.load(true);
+    this.loadData(true);
   },
 
   applyState() {
-    const state = this._state;
+    const state = this._state!;
     const sections = state.sections;
     const banners = sections
       ? sections.banners.map((b) => {
@@ -171,22 +176,23 @@ Page<HomePageData, HomePageCustom>({
     });
   },
 
-  load(refresh: boolean) {
-    const next = startLoading(this._state, refresh);
-    if (next === this._state) return; // 单飞：加载中重复调用不再发请求
+  loadData(refresh: boolean) {
+    if (this._inflight) return; // 单飞：请求未结束时不再发第二次
+    const next = startLoading(this._state!, refresh);
     this._state = next;
+    this._inflight = true;
     this.applyState();
-    console.info('[home] GET ' + buildHomeUrl(this.scenario, refresh) + ' requestCount=' + next.requestCount);
-    fetchHome({ scenario: this.scenario, refresh })
+    console.info('[home] GET ' + buildHomeUrl(this.scenario!, refresh) + ' requestCount=' + next.requestCount);
+    fetchHome({ scenario: this.scenario!, refresh })
       .then((payload) => {
-        this._state = loadSucceeded(this._state, payload);
-        this.applyState();
+        this._state = loadSucceeded(this._state!, payload);
       })
       .catch((error: Error) => {
-        this._state = loadFailed(this._state, error.message);
-        this.applyState();
+        this._state = loadFailed(this._state!, error.message);
       })
       .then(() => {
+        this._inflight = false;
+        this.applyState();
         wx.stopPullDownRefresh();
       });
   },
@@ -260,7 +266,7 @@ Page<HomePageData, HomePageCustom>({
   },
 
   onRetry() {
-    this.load(false);
+    this.loadData(false);
   },
 
   onShareAppMessage() {

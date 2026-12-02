@@ -11,5 +11,5 @@ AC3 | 首屏请求次数 | /api/mini/home == 1 次 | 打开首页并向下滚动
 AC3 | 下拉刷新 | 追加 refresh=1 且重新请求 | buildHomeUrl(refresh=true) 生成 ?refresh=1，onPullDownRefresh 触发 load(true) | tests/scenario.test.ts
 AC4 | iPhone SE 375x667 | 入口格与卡片无横向溢出 | 入口 4 列对齐、资源卡片 2 列、活动卡片单列，均无溢出 | docs/evidence/ac1-normal-se.jpg, docs/evidence/ac4-cards-se.jpg, docs/evidence/ac4-events-se.jpg
 AC4 | iPhone 15 Pro Max 430x932 | 入口格与卡片无横向溢出 | 入口 4 列对齐、资源卡片 2 列、活动卡片单列，均无溢出 | docs/evidence/ac1-normal-15promax.jpg, docs/evidence/ac4-cards-15promax.jpg, docs/evidence/ac4-events-15promax.jpg
-AC5 | 单元测试 | 全绿 | 8 suites / 44 tests 通过，EXIT=0 | docs/checks/unit-tests.log
+AC5 | 单元测试 | 全绿 | 9 suites / 51 tests 通过，EXIT=0 | docs/checks/unit-tests.log
 AC5 | 类型检查 | 无错误 | tsc -p tsconfig.json --noEmit EXIT=0 | docs/checks/typecheck.log

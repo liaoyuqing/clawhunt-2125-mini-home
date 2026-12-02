@@ -1,47 +1,68 @@
 /**
- * 运行时配置。
+ * 运行时配置：接口基址只从配置读取，代码里不硬编码任何公开托管地址。
  *
- * 当前工单范围内后端接口尚未就绪，`apiOrigin` 指向仓库内的静态 mock 接口
- * （`api/mini/home` 等文件由静态站点直接返回 JSON），页面仍走真实的
- * wx.request，因此开发者工具 Network 面板可以观察到请求次数与状态码。
- * 后端就绪后只需把 `apiOrigin` 改成真实网关地址、并把 `mock` 置为 false。
+ * 解析优先级（见 resolveApiBase）：
+ *   1. wx.getStorageSync('API_BASE')     本地/运维下发的运行时配置
+ *   2. 编译期常量 __API_BASE__            构建脚本或运维注入
+ *   3. 同源相对路径 '/api'                两者都没有时的退化值（不指向任何公开静态托管）
+ *
+ * 真实部署由运维注入 API_BASE；GitHub Pages 地址只出现在 docs/ 与 tools/demo-config.ts
+ * 的演示构建变体里，交付默认配置不指向它。
  */
-export interface AppConfig {
-  apiOrigin: string;
-  endpoints: {
-    home: string;
-    homeEmpty: string;
-    homeError: string;
-  };
-  assetOrigin: string;
-  bannerIntervalMs: number;
-  requestTimeoutMs: number;
-  shareTitle: string;
-  entryIconColor: string;
+declare const __API_BASE__: string | undefined;
+
+export const API_BASE_STORAGE_KEY = 'API_BASE';
+
+/** 从运行时存储 / 编译期注入 / 同源相对路径三级取值，永不返回公开托管域名。 */
+export function resolveApiBase(): string {
+  let stored = '';
+  try {
+    if (typeof wx !== 'undefined' && typeof wx.getStorageSync === 'function') {
+      const value = wx.getStorageSync(API_BASE_STORAGE_KEY);
+      if (typeof value === 'string') stored = value.trim();
+    }
+  } catch (error) {
+    stored = '';
+  }
+  if (stored) return trimSlash(stored);
+  let compiled = '';
+  try {
+    if (typeof __API_BASE__ === 'string') compiled = __API_BASE__.trim();
+  } catch (error) {
+    compiled = '';
+  }
+  if (compiled) return trimSlash(compiled);
+  return '/api';
 }
 
-export const config: AppConfig = {
-  apiOrigin: 'https://liaoyuqing.github.io/clawhunt-2125-mini-home',
-  // 静态资源（轮播图/封面）随仓库一起部署，路径以 miniprogram 子目录为根。
-  assetOrigin: 'https://liaoyuqing.github.io/clawhunt-2125-mini-home/miniprogram',
-  endpoints: {
-    home: '/api/mini/home',
-    homeEmpty: '/api/mini/home-empty',
-    homeError: '/api/mini/home-error',
-  },
+function trimSlash(value: string): string {
+  return value.replace(/\/+$/, '');
+}
+
+export const endpoints = {
+  home: '/mini/home',
+  homeEmpty: '/mini/home-empty',
+  homeError: '/mini/home-error',
+} as const;
+
+/** mock 与真实请求的静态开关：默认 false，只有显式打开才会走 core/mock-home.ts。 */
+export const USE_MOCK = false;
+
+export const config = {
   bannerIntervalMs: 4000,
   requestTimeoutMs: 8000,
   shareTitle: '会员空间平台 · 资源与活动',
   entryIconColor: '#0f5bd8',
+  endpoints,
+  get apiBase(): string {
+    return resolveApiBase();
+  },
+  get apiOrigin(): string {
+    return resolveApiBase();
+  },
 };
 
-/**
- * 静态资源（轮播图 / 资源封面 / 活动封面）解析。
- * 交付环境把图片随仓库部署到静态站点，故以 `/assets/` 开头的相对路径统一补上 assetOrigin；
- * 接入真实 CDN 时只改 assetOrigin。
- */
+/** 图片随小程序包一起交付（/assets/... 相对包根），无需外部托管。 */
 export function resolveAsset(path: string): string {
-  if (!path) return '';
-  if (path.charAt(0) !== '/') return path;
-  return config.assetOrigin + path;
+  return path || '';
 }

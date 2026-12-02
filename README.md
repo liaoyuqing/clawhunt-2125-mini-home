@@ -18,14 +18,27 @@ npm run typecheck   # tsc -p tsconfig.json --noEmit
 npm run test        # vitest run
 ```
 
-## 接口与 mock
+## 配置与部署边界（数据主权）
 
-本单后端接口未就绪，页面仍走真实 `wx.request`，接口指向仓库内静态 JSON（GitHub Pages 托管），便于在开发者工具 Network 面板观察请求次数：
+接口基址只从配置读取，仓库默认不指向任何公开静态托管：
 
-- `GET {apiOrigin}/api/mini/home`：首屏唯一一次请求（下拉刷新追加 `?refresh=1`）
-- `POST`/`GET` 之外的失败态与空态通过页面参数 `?scenario=error` / `?scenario=empty` 指向 `api/mini/home-error`（404）与 `api/mini/home-empty`（推荐区为空）
+1. `wx.getStorageSync('API_BASE')`：运维/本地运行时下发（最高优先级）；
+2. 编译期注入的常量 `__API_BASE__`（由构建脚本注入，`miniprogram/config.ts` 用 `declare const __API_BASE__` 声明）；
+3. 两者都为空时退化为同源相对路径 `/api`，首屏即请求 `/api/mini/home`。
 
-后端就绪后：改 `miniprogram/config.ts` 的 `apiOrigin` 与 `endpoints`，并把 `api/` 目录删除即可；`services/home.ts` 是唯一对接点。
+- GitHub Pages 仅用于本单取证截图的演示注入，地址只出现在 `docs/` 与演示构建变体 `tools/demo-config.ts`（取证时把 `__API_BASE__` 指向它），生产配置不读取它。
+- 真实部署由运维注入 `API_BASE`；前端只负责拼接，不硬编码任何托管域名。
+- mock 与真实请求显式隔离：`miniprogram/config.ts` 的 `USE_MOCK`（默认 `false`）决定 `services/home.ts` 走 `core/mock-home.ts` 还是 `wx.request`；`tests/page-session.test.ts` 断言 `USE_MOCK=false` 时只调用 `wx.request`。
+- 仓库内所有数据均为虚构演示数据，不包含真实企业信息。
+
+## 接口
+
+页面始终走真实 `wx.request`，接口路径由 `core/scenario.ts` 拼接（`API_BASE` + `endpoints`）：
+
+- `GET {API_BASE}/mini/home`：首屏唯一一次请求（下拉刷新追加 `?refresh=1`）
+- 失败态 / 空态：页面参数 `?scenario=error` / `?scenario=empty` 分别请求 `/mini/home-error`（404）与 `/mini/home-empty`（推荐区为空）
+
+后端就绪后：运维注入 `API_BASE` 即可，接口路径与页面逻辑无需改动；`services/home.ts` 是唯一对接点，`api/` 目录仅用于本单演示数据。
 
 ## 验收对照（截图见 docs/evidence/）
 
@@ -39,10 +52,11 @@ npm run test        # vitest run
 ## 目录
 
 - `miniprogram/pages/home/`：首页页面（wxml/wxss/ts/json）
-- `miniprogram/components/home-skeleton/`：加载中 skeleton（home 预设）
-- `miniprogram/core/`：状态机、归一化、认证判定、导航、格式化
+- `miniprogram/components/home-skeleton/`：加载中 skeleton
+- `miniprogram/core/`：状态机、归一化、认证判定、导航、格式化、mock fixture（mock-home.ts / mock-opportunities.ts，仅由 USE_MOCK 分支使用）
 - `miniprogram/services/`：请求与会话（接口对接点）
-- `miniprogram/mock/`：代码内 fixture
-- `api/mini/`：静态 mock 接口 JSON（GitHub Pages 直接返回）
-- `tests/`：vitest 单测（8 suites / 44 tests）
+- `miniprogram/config.ts`：API_BASE 解析、endpoints、USE_MOCK
+- `api/mini/`：演示用静态接口数据文件（本单取证，可删）
+- `tools/demo-config.ts`：演示构建变体，取证时注入 `__API_BASE__`
+- `tests/`：vitest 单测（9 suites / 51 tests）
 - `docs/evidence/`：验收截图；`docs/checks/`：测试与网络证据日志

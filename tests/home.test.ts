@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildSections, LIMITS, normalizeHome } from '../miniprogram/core/home';
-import { mockHomeEmptyPayload, mockHomePayload } from '../miniprogram/mock/home';
+import { mockHomeEmptyPayload, mockHomePayload } from '../miniprogram/core/mock-home';
 
 function repeatEntry(i: number) {
   return { id: 'en-' + i, title: '入口 ' + i, icon: 'app', visible_to: 'all', path: '/pages/home/index' };

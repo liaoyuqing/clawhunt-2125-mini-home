@@ -1,28 +1,4 @@
-﻿node.exe : (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to bec
-ome the default in a future major version of Vite:
-At line:1 char:1
-+ & "E:\node-v26/node.exe" "E:\node-v26/node_modules/npm/bin/npx-cli.js ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ((!) Your Vite c...ersion of Vite::String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in
- the closest package.json
-Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
-
- RUN  v5.1.2 E:/AI接单/Clawhunt-4/delivery/work/2125/repo
-
- ✓ tests/auth.test.ts (4 tests) 6ms
- ✓ tests/format.test.ts (6 tests) 8ms
- ✓ tests/navigation.test.ts (3 tests) 8ms
- ✓ tests/mock-fixtures.test.ts (3 tests) 12ms
- ✓ tests/opportunity.test.ts (4 tests) 10ms
- ✓ tests/home.test.ts (12 tests) 15ms
- ✓ tests/state.test.ts (7 tests) 7ms
- ✓ tests/scenario.test.ts (5 tests) 8ms
-
- Test Files  8 passed (8)
-      Tests  44 passed (44)
-   Start at  04:18:09
-   Duration  1.52s (import 38%, transform 31%, tests 15%, worker 15%, environment 1%)
-
+﻿# npx vitest run
+# 运行时间: 2026-12-03 05:11
+# 退出码: 0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:   - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.   RUN  v5.1.2 E:/AI接单/Clawhunt-4/delivery/work/2125/repo   ✓ tests/auth.test.ts (4 tests) 5ms  ✓ tests/mock-fixtures.test.ts (3 tests) 8ms  ✓ tests/opportunity.test.ts (4 tests) 9ms  ✓ tests/format.test.ts (6 tests) 7ms  ✓ tests/home.test.ts (12 tests) 8ms  ✓ tests/scenario.test.ts (5 tests) 7ms stdout | tests/page-session.test.ts > 首页首次进入的状态转移（真实页面代码） > onLoad 第一帧即为 loading，且立刻发出 1 次请求 [home] GET /api/mini/home requestCount=1  stdout | tests/page-session.test.ts > 首页首次进入的状态转移（真实页面代码） > 请求失败进入 error 并保留错误文案 [home] GET /api/mini/home requestCount=1  stdout | tests/page-session.test.ts > 首页首次进入的状态转移（真实页面代码） > 请求成功进入 ready，并按 hasResources/hasEvents 决定推荐区 [home] GET /api/mini/home requestCount=1  stdout | tests/page-session.test.ts > 首页首次进入的状态转移（真实页面代码） > 推荐区为空时 hasResources/hasEvents 为 false（整块隐藏） [home] GET /api/mini/home requestCount=1  stdout | tests/page-session.test.ts > 首页首次进入的状态转移（真实页面代码） > 重复 onShow 不产生第二次请求（单飞） [home] GET /api/mini/home requestCount=1  stdout | tests/page-session.test.ts > 首页首次进入的状态转移（真实页面代码） > 请求未结束时再次触发加载不会二次请求（单飞） [home] GET /api/mini/home requestCount=1   ✓ tests/state.test.ts (7 tests) 5ms  ✓ tests/page-session.test.ts (7 tests) 39ms  ✓ tests/navigation.test.ts (3 tests) 4ms   Test Files  9 passed (9)       Tests  51 passed (51)    Start at  05:12:12    Duration  1.21s (import 41%, transform 23%, tests 21%, worker 14%, environment 1%) 
