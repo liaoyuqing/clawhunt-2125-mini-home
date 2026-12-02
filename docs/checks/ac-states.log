@@ -1,0 +1,15 @@
+# AC 状态与证据机器可读日志
+# 采集方式：微信开发者工具 稳定版 + iPhone 模拟器，页面 pages/home/index
+# 字段：AC | 状态项 | 期望值 | 实测值 | 证据文件
+
+AC1 | 加载中 | 显示 home 预设 skeleton | phase=loading，渲染 .sk-home（轮播/8 入口/数据条/卡片的骨架块） | docs/evidence/ac1-loading.jpg
+AC1 | 正常 | 轮播 3 张 + 入口 8 个 + 数据条 128/96 + 资源 6 + 活动 3 | 全部渲染，轮播每 4 秒自动切换 | docs/evidence/ac1-normal-15promax.jpg, docs/evidence/ac1-normal-se.jpg
+AC1 | 接口失败 | 显示 network-error 空态并可重试 | t-empty 文案「网络开小差了，请检查网络后重试」+ 重新加载按钮 + HTTP 404 明细 | docs/evidence/ac1-error.jpg
+AC1 | 推荐区为空 | 两个推荐区整块隐藏 | hasResources=false / hasEvents=false，页面只剩轮播+入口格+数据条+footnote | docs/evidence/ac1-empty.jpg, docs/evidence/ac1-empty-scrolled.jpg
+AC2 | 未认证点击仅认证入口 | 弹认证提示，不跳转 | 点击「投融资」弹出「需要会员认证 / 该入口仅对完成企业认证的会员开放，请先提交认证资料。/ 我知道了」 | docs/evidence/ac2-verify-prompt.jpg
+AC3 | 首屏请求次数 | /api/mini/home == 1 次 | 打开首页并向下滚动后，网络缓冲命中数=1；console requestCount=1；滚动态与切 tab 不新增请求 | docs/checks/ac3-network.log
+AC3 | 下拉刷新 | 追加 refresh=1 且重新请求 | buildHomeUrl(refresh=true) 生成 ?refresh=1，onPullDownRefresh 触发 load(true) | tests/scenario.test.ts
+AC4 | iPhone SE 375x667 | 入口格与卡片无横向溢出 | 入口 4 列对齐、资源卡片 2 列、活动卡片单列，均无溢出 | docs/evidence/ac1-normal-se.jpg, docs/evidence/ac4-cards-se.jpg, docs/evidence/ac4-events-se.jpg
+AC4 | iPhone 15 Pro Max 430x932 | 入口格与卡片无横向溢出 | 入口 4 列对齐、资源卡片 2 列、活动卡片单列，均无溢出 | docs/evidence/ac1-normal-15promax.jpg, docs/evidence/ac4-cards-15promax.jpg, docs/evidence/ac4-events-15promax.jpg
+AC5 | 单元测试 | 全绿 | 8 suites / 44 tests 通过，EXIT=0 | docs/checks/unit-tests.log
+AC5 | 类型检查 | 无错误 | tsc -p tsconfig.json --noEmit EXIT=0 | docs/checks/typecheck.log

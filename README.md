@@ -33,7 +33,7 @@ npm run test        # vitest run
 |----|------|------|
 | AC1 | 加载中 / 正常 / 接口失败 / 推荐区为空 四态 | ac1-loading.jpg、ac1-normal-15promax.jpg、ac1-error.jpg、ac1-empty.jpg、ac1-empty-scrolled.jpg |
 | AC2 | 未认证点击仅认证会员入口出现提示 | ac2-verify-prompt.jpg + tests/auth.test.ts |
-| AC3 | 首屏只发 1 次 /api/mini/home | docs/checks/ac3-network.log（命中数=1）+ tests/state.test.ts 单飞用例 |
+| AC3 | 首屏只发 1 次 /api/mini/home | docs/checks/ac3-network.log（命中数=1）+ docs/checks/ac-states.log + tests/state.test.ts 单飞用例 |
 | AC4 | iPhone SE 与 15 Pro Max 无溢出 | ac1-normal-se.jpg、ac4-cards-se.jpg、ac4-events-se.jpg、ac1-normal-15promax.jpg、ac4-cards-15promax.jpg、ac4-events-15promax.jpg |
 
 ## 目录
